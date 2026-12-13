@@ -1,11 +1,25 @@
-# paper-summary — 论文总结与结构化笔记 Skill
+# 玻尔科学空间 · 文献总结与结构化笔记 / v2.0
 
-面向「玻尔科学空间挑战赛 · Reading 10 论文总结与结构化笔记」的参赛 Skill。
+## 好任务
 
-把一篇真实论文变成与章节对应、字段齐备、可检索可复用的结构化笔记。核心能力：**对得上**（骨架贴合原文结构）、**留得住**（保留前提条件）、**找得回**（来源可回查）、**用得上**（可检索可复用）。
+跨章节概括会丢失结论的样本范围。每张卡片同时保留证据、章节路径与检索字段，便于反查遗漏。
 
-## 结构
-SKILL.md + references/（structure/content/anchors/usability）+ SUBMISSION.md
+## 好作品
 
-## 使用
-放入 `~/.bohrium/skills/paper-summary/`，对 Agent 说「请用 paper-summary 总结这篇论文」，即可触发。详见 SUBMISSION.md。
+将本目录放在 Agent 可读取处，加载 [SKILL.md](SKILL.md)。向 Agent 提供材料及目标，指定“使用 paper-summary 按原任务交付可复核结果”。先按任务定位原件，按技能正文处理，调用本目录的 [run.py](run.py) 辅助复核，再按任务格式提交。脚本与示例由本项目提供，Python 3.10+，无需联网。仅使用标准库，无需安装额外包。
+
+工作 JSON 中 sources 由原件独立导出，按来源 ID、段落或行 ID 两级保存原文。rows 每行含唯一 id、text 与 evidence 数组，每条证据用 source_id、paragraph_id 和逐字 quote。输出 records 中的 start/end 为原段 Python 字符半开区间，index 用于反查。expected 可列应覆盖的索引键。flags 报告缺项、重复和错引，命中文字后仍需判断是否支持。 section 为真实章节路径，field 为知识点类别，tags 为可检索主题词数组。
+
+### 最小调用示例（合成演示）
+
+输入见 [example.json](example.json)。从本目录运行 `python run.py example.json > audit.json`。示例数据为 UTF-8，运行时在工作区另存同结构的真实输入。
+
+## 好效果
+
+示例按 tag:冬季 可查到 K1 和原文。增加没有卡片的预期章节会检出缺口，错误段号会引发引文警告。
+
+这里只记录微型功能测试。没有组织方固定案例或基础 Agent 的本地对照，不能据此推算正式分数。复核时固定输入版本、工具和时间预算，统计错误条目、可定位条目与应处理总数，记录重跑及人工处理成本。更换语料时保留原始 ID 和版本，更新示例副本并重跑，逐条记录误报与漏报。程序异常时检查输入键、路径和编码，按 SKILL.md 人工复核受影响的部分。
+
+## 仓库版本
+
+根目录为第二版作品。references/ 保留第一版历史材料，第二版运行无需加载。

@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "A": {
+      "p1": "Only winter samples were included."
+    }
+  },
+  "rows": [
+    {
+      "id": "K1",
+      "section": "Samples",
+      "text": "样本限于冬季。",
+      "field": "scope",
+      "tags": [
+        "冬季"
+      ],
+      "evidence": [
+        {
+          "source_id": "A",
+          "paragraph_id": "p1",
+          "quote": "Only winter samples were included."
+        }
+      ]
+    }
+  ],
+  "expected": [
+    "section:Samples",
+    "tag:冬季"
+  ]
+}

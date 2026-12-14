@@ -10,8 +10,9 @@ def audit(d):
         if k in seen:
             flags.append([k, 'duplicate'])
         seen.add(k)
+        prior=len(flags)
         for f in required:
-            if not r.get(f):
+            if r.get(f) in (None, '', [], {}):
                 flags.append([k, 'missing', f])
         links = []
         for e in r.get('evidence', []):
@@ -24,6 +25,10 @@ def audit(d):
             if raw.find(q, start+1) >= 0:
                 flags.append([k, 'ambiguous occurrence', s, p])
             links.append(dict(e, start=start, end=start+len(q)))
+        if len(flags)>prior or not links:
+            records.append(dict(r, evidence=links, proposed_evidence=r.get('evidence'), check='review'))
+            continue
+        for s in sorted({e['source_id'] for e in links}):
             index.setdefault('source:'+s, []).append(k)
         for t in r.get('tags', []):
             index.setdefault('tag:'+t, []).append(k)
